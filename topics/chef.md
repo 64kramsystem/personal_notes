@@ -7,7 +7,7 @@
     - [Basic concepts](#basic-concepts)
     - [Subscribe/notify](#subscribenotify)
     - [Available variables](#available-variables)
-    - [Lazy resource attribute loading](#lazy-resource-attribute-loading)
+    - [Lazy resource attribute loading (use output of a command)](#lazy-resource-attribute-loading-use-output-of-a-command)
   - [Resources](#resources)
     - [`execute`](#execute)
       - [Execute as alternate user](#execute-as-alternate-user)
@@ -98,6 +98,13 @@ not_if { ::File.exist?(extract_path) }
 # Always use both; if `group` is omitted, it will default to `root`.
 user  "application"
 group "application"
+
+# Self reference
+file "#{home}/.ssh/known_hosts" do
+  # ...
+  not_if { ::File.exist?(path) }    # self.path; other attributes are available
+end
+
 ```
 
 ### Subscribe/notify
@@ -157,7 +164,7 @@ end
 Chef::Config[:cookbook_path]      # Cookbook path, usable in recipes
 ```
 
-### Lazy resource attribute loading
+### Lazy resource attribute loading (use output of a command)
 
 Force a block to be evaluated during the execution stage; very useful to gather values of resources created by chef.
 
