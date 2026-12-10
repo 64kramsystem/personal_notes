@@ -88,6 +88,7 @@
 
 ## Firefox
 
+- `Ctrl` + `Cmd` + `[`/`]`            Move tab to Left/Right (addon)
 - `Shift` + `Fn` + `Ctrl` + `←`/`→`   Move tab to Left/Right (conflicts with Mac Tiling)
 
 ## Libreofice
